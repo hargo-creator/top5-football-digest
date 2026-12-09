@@ -1,0 +1,16 @@
+{
+  "name": "top5-football-digest",
+  "version": "1.0.0",
+  "description": "Daily headlines and upcoming fixtures from Europe's top five football leagues.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "rss-parser": "^3.13.0"
+  }
+}

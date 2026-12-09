@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Top5 Football Digest</title>
+  <meta name="description" content="Today's headlines and upcoming fixtures from the Premier League, La Liga, Bundesliga, Serie A and Ligue 1.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚽</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-ball" aria-hidden="true">⚽</span>
+        <span>Top5 <strong>Football Digest</strong></span>
+      </a>
+      <nav class="league-nav" id="league-nav" aria-label="Jump to league"></nav>
+    </div>
+    <div class="stripe" aria-hidden="true">
+      <span class="c-premier-league"></span><span class="c-la-liga"></span><span class="c-bundesliga"></span><span class="c-serie-a"></span><span class="c-ligue-1"></span>
+    </div>
+  </header>
+
+  <main class="container">
+    <p class="updated" id="updated">Loading today's news…</p>
+
+    <section class="top-row">
+      <article class="top-story card" id="top-story" aria-live="polite">
+        <div class="skeleton skeleton-title"></div>
+        <div class="skeleton skeleton-line"></div>
+        <div class="skeleton skeleton-line short"></div>
+      </article>
+
+      <aside class="coming-up card">
+        <h2 class="section-label">Coming up</h2>
+        <ol class="coming-up-list" id="coming-up">
+          <li class="muted">Loading fixtures…</li>
+        </ol>
+        <a class="see-all" href="#fixtures">All fixtures this week →</a>
+      </aside>
+    </section>
+
+    <h2 class="section-title">Latest by league</h2>
+    <section class="league-grid" id="league-grid"></section>
+
+    <h2 class="section-title" id="fixtures">Fixtures: next 7 days</h2>
+    <p class="muted fixtures-note" id="fixtures-note"></p>
+    <section class="fixtures-grid" id="fixtures-grid"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Headlines link to their original publishers. Fixtures data by <a href="https://www.football-data.org" target="_blank" rel="noopener">football-data.org</a>. News refreshes every few hours.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
