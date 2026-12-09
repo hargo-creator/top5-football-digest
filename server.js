@@ -8,7 +8,7 @@ const Parser = require('rss-parser');
 
 const PORT = process.env.PORT || 3000;
 const FOOTBALL_DATA_API_KEY = process.env.FOOTBALL_DATA_API_KEY || '';
-const REFRESH_EVERY_MS = 3 * 60 * 60 * 1000; // 3 hours
+const REFRESH_EVERY_MS = 60 * 60 * 1000; // 1 hour
 const HEADLINES_PER_LEAGUE = 8;
 const FIXTURE_DAYS = 7;
 
@@ -30,28 +30,43 @@ const LEAGUES = [
     name: 'La Liga',
     country: 'Spain',
     code: 'PD',
-    feeds: ['https://www.theguardian.com/football/laligafootball/rss']
+    feeds: [
+      'https://www.theguardian.com/football/laligafootball/rss',
+      'https://www.football-espana.net/feed',
+      'https://www.getfootballnewsspain.com/feed/'
+    ]
   },
   {
     id: 'bundesliga',
     name: 'Bundesliga',
     country: 'Germany',
     code: 'BL1',
-    feeds: ['https://www.theguardian.com/football/bundesligafootball/rss']
+    feeds: [
+      'https://www.theguardian.com/football/bundesligafootball/rss',
+      'https://www.bundesliga.com/en/news/rss',
+      'https://bulinews.com/rss.xml'
+    ]
   },
   {
     id: 'serie-a',
     name: 'Serie A',
     country: 'Italy',
     code: 'SA',
-    feeds: ['https://www.theguardian.com/football/serieafootball/rss']
+    feeds: [
+      'https://www.theguardian.com/football/serieafootball/rss',
+      'https://www.football-italia.net/feed',
+      'https://www.getfootballnewsitaly.com/feed/'
+    ]
   },
   {
     id: 'ligue-1',
     name: 'Ligue 1',
     country: 'France',
     code: 'FL1',
-    feeds: ['https://www.theguardian.com/football/ligue1football/rss']
+    feeds: [
+      'https://www.theguardian.com/football/ligue1football/rss',
+      'https://www.getfootballnewsfrance.com/feed/'
+    ]
   }
 ];
 
@@ -82,11 +97,23 @@ function makeTeaser(text) {
   return plain.slice(0, 157).replace(/\s+\S*$/, '') + '…';
 }
 
+// Friendly names for the news sources. Unknown hosts fall back to the domain.
+const SOURCE_NAMES = {
+  'theguardian.com': 'The Guardian',
+  'bbci.co.uk': 'BBC Sport',
+  'football-espana.net': 'Football España',
+  'getfootballnewsspain.com': 'Get Spanish Football News',
+  'bundesliga.com': 'Bundesliga.com',
+  'bulinews.com': 'Bulinews',
+  'football-italia.net': 'Football Italia',
+  'getfootballnewsitaly.com': 'Get Italian Football News',
+  'getfootballnewsfrance.com': 'Get French Football News'
+};
+
 function sourceName(feedUrl) {
   const host = new URL(feedUrl).hostname;
-  if (host.includes('theguardian')) return 'The Guardian';
-  if (host.includes('bbc')) return 'BBC Sport';
-  return host.replace(/^www\./, '');
+  const match = Object.keys(SOURCE_NAMES).find((domain) => host.endsWith(domain));
+  return match ? SOURCE_NAMES[match] : host.replace(/^www\./, '');
 }
 
 async function fetchWithTimeout(url, options = {}, timeoutMs = 15000) {

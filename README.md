@@ -2,9 +2,9 @@
 
 A colorful, clean news page with the latest headlines and the next 7 days of fixtures from Europe's top five leagues: Premier League, La Liga, Bundesliga, Serie A and Ligue 1.
 
-- **News** comes from free public RSS feeds (The Guardian's league feeds, plus BBC Sport for the Premier League).
+- **News** comes from free public English-language RSS feeds: The Guardian for every league, BBC Sport for the Premier League, and league specialists for the others (Football España and Get Spanish Football News for La Liga, Bundesliga.com and Bulinews for the Bundesliga, Football Italia and Get Italian Football News for Serie A, Get French Football News for Ligue 1).
 - **Fixtures** come from [football-data.org](https://www.football-data.org) (free account, needs an API key).
-- The server keeps everything in memory and refreshes every 3 hours, so pages load fast and the sources are not hammered.
+- The server keeps everything in memory and refreshes every hour, so pages load fast and the sources are not hammered.
 
 ## Files
 
